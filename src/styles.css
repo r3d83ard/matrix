@@ -1,0 +1,258 @@
+:root {
+  --bg-top: #f8f4eb;
+  --bg-bottom: #e9eff2;
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-border: #cfd7dd;
+  --text: #1a2b2f;
+  --muted: #5b6d73;
+  --accent: #0f766e;
+  --accent-strong: #0b4a45;
+  --alert: #a63a2b;
+  --shadow: 0 14px 32px rgba(20, 38, 41, 0.12);
+  --mono: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
+  --sans: "Space Grotesk", "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 10% 0%, rgba(35, 132, 121, 0.14), transparent 70%),
+    radial-gradient(900px 400px at 90% 10%, rgba(224, 117, 64, 0.16), transparent 75%),
+    linear-gradient(170deg, var(--bg-top), var(--bg-bottom));
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  animation: fade-slide 500ms ease-out;
+}
+
+header {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+h1 {
+  margin: 6px 0 0;
+  font-size: clamp(2rem, 3.1vw, 3rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 450px) minmax(420px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.left-column,
+.right-column {
+  display: grid;
+  gap: 14px;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #b8c5cc;
+  background: #f9fcfd;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.3);
+  border-color: var(--accent);
+}
+
+.file-list {
+  margin: 10px 0 0;
+  padding-left: 16px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.trigger-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.run-button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--accent), #159587);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.run-button:disabled {
+  background: #9cb5b2;
+  cursor: not-allowed;
+}
+
+.run-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.34);
+}
+
+.viewport-panel {
+  padding-bottom: 10px;
+}
+
+.viewport-shell {
+  height: min(62vh, 640px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #20313f;
+}
+
+.trace-panel {
+  max-height: min(34vh, 420px);
+  overflow: hidden;
+}
+
+.trace-table-wrap {
+  overflow: auto;
+  max-height: 320px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid #d6dde2;
+  padding: 6px;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f1f6f7;
+}
+
+.error-box {
+  border: 1px solid #d28f85;
+  background: #fff3f1;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.var-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.var-card {
+  border: 1px solid #d4dce1;
+  background: #f7fafb;
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+@keyframes fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1150px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .viewport-shell {
+    height: 420px;
+  }
+
+  .trace-panel {
+    max-height: none;
+  }
+}
